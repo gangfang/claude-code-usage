@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:31:35Z",
+  "updated_at": "2026-12-09T14:45:20Z",
   "target_pct": 100,
   "weeks": [
     {
@@ -670,14 +670,40 @@
           100.0
         ]
       ],
-      "commits": 143
+      "posts": 63,
+      "releases": [
+        {
+          "version": "1.6.0",
+          "wait_h": 0.4
+        },
+        {
+          "version": "1.7.0",
+          "wait_h": 5.7
+        },
+        {
+          "version": "1.7.1",
+          "wait_h": 148.2
+        }
+      ],
+      "active_users": 139,
+      "commits": 143,
+      "summary": {
+        "headline": "I ran the app's growth and release work through automated jobs and tested a new first-video flow.",
+        "points": [
+          "I built an experiment loop that proposes tests, builds each one behind an off switch, ships it, and watches the results. Its first test, filming the first video before sign-in, went live for new dancers on 1.7.1.",
+          "Before the test I found a bug that put the control group in the test group, and fixed it. I added simulator recordings that walk through each changed flow in place of manual checks.",
+          "I built a marketing loop for Instagram video: daily dashboards, a nightly learning step that scores posts and adjusts what gets made, and a posting brake that cuts volume when reach falls.",
+          "I now send YouTube, TikTok and Instagram stats to the dashboard. I split the Instagram answer in the install survey into video and message, so I can see which one brings in dancers.",
+          "I made every scheduled job run through one wrapper that records each run and resets Wi-Fi when the internet drops. The daily plan now puts the single biggest bottleneck on my dashboard."
+        ]
+      }
     },
     {
       "start": "2026-12-07T13:00:00Z",
       "end": "2026-12-14T13:00:00Z",
       "in_progress": true,
       "used_pct": 33.0,
-      "elapsed_pct": 29.5,
+      "elapsed_pct": 29.6,
       "points": [
         [
           0.0,
@@ -864,11 +890,20 @@
           32.0
         ],
         [
-          49.4,
+          49.7,
           33.0
         ]
       ],
-      "commits": 24
+      "posts": 0,
+      "releases": [
+        {
+          "version": "1.7.2",
+          "wait_h": null
+        }
+      ],
+      "active_users": 34,
+      "commits": 24,
+      "summary": null
     }
   ]
 }

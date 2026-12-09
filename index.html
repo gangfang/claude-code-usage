@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Using all of my Claude Code allowance, week by week</title>
-<meta name="description" content="A solo founder's weekly Claude Code allowance, tracked every 15 minutes and published every Monday.">
-<meta property="og:title" content="Using all of my Claude Code allowance, week by week">
-<meta property="og:description" content="How much of the weekly Claude Code allowance I use while building boog, tracked every 15 minutes.">
+<title>Building boog in public, week by week</title>
+<meta name="description" content="One founder building an app for dancers with Claude Code agents: what shipped each week, and the numbers behind it.">
+<meta property="og:title" content="Building boog in public, week by week">
+<meta property="og:description" content="One founder building an app for dancers with Claude Code agents: what shipped each week, and the numbers behind it.">
 <style>
   :root {
     color-scheme: light;
@@ -19,13 +19,12 @@
     --series-1: #257de0;
     --series-2: #f47230;
     --context: #c4c4c0;
-    --good: #0a7d24;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
       --surface: #191919;
-      --surface-2: #222222;
+      --surface-2: #232323;
       --text-primary: #efefef;
       --text-secondary: #9c9c9c;
       --rule: #333333;
@@ -33,39 +32,52 @@
       --series-1: #338ced;
       --series-2: #e76624;
       --context: #4a4a4a;
-      --good: #3fbf5a;
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--surface); color: var(--text-primary);
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
+  .serif { font-family: ui-serif, Georgia, "Times New Roman", serif; }
   .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 12px; }
-  h1 { font: 600 clamp(30px, 5vw, 42px)/1.12 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: 0 0 18px; }
-  h2 { font: 600 20px/1.3 ui-serif, Georgia, serif; margin: 56px 0 6px; }
-  .lede { font-size: 18px; color: var(--text-primary); margin: 0 0 8px; }
-  .sub { color: var(--text-secondary); margin: 0 0 18px; font-size: 15px; }
+  h1 { font: 600 clamp(30px, 5vw, 40px)/1.15 ui-serif, Georgia, serif; letter-spacing: -.01em; margin: 0 0 16px; }
+  h2 { font: 600 21px/1.3 ui-serif, Georgia, serif; margin: 0 0 4px; }
+  section { margin-top: 56px; }
+  .lede { font-size: 17px; margin: 0; }
+  .sub { color: var(--text-secondary); margin: 0 0 16px; font-size: 14px; }
   .muted { color: var(--text-secondary); }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--context); }
   a:hover { text-decoration-color: currentColor; }
 
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 36px 0 0; }
-  .tile { background: var(--surface-2); border-radius: 12px; padding: 18px 20px 20px; }
-  .tile .label { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
-  .tile .label i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .tile .value { font: 600 44px/1.1 ui-serif, Georgia, serif; margin: 6px 0 6px; font-variant-numeric: tabular-nums; }
-  .tile .value small { font-size: 18px; font-weight: 500; color: var(--text-secondary); margin-left: 4px; }
-  .tile .note { font-size: 14px; color: var(--text-secondary); }
-  .tile .note b { color: var(--text-primary); font-weight: 600; }
+  .headline { font: 500 24px/1.35 ui-serif, Georgia, serif; margin: 14px 0 14px; }
+  ul.points { margin: 0; padding-left: 1.1em; }
+  ul.points li { margin: 0 0 10px; }
+  ul.points li::marker { color: var(--text-secondary); }
 
-  figure { margin: 14px 0 0; position: relative; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { background: var(--surface-2); border-radius: 12px; padding: 14px 16px 16px; }
+  .tile .kind { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+  .tile .value { font: 600 34px/1.1 ui-serif, Georgia, serif; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .tile .label { font-size: 14px; font-weight: 500; }
+  .tile .note { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  .sofar { margin-top: 14px; font-size: 14px; color: var(--text-secondary); background: var(--surface-2); border-radius: 12px; padding: 12px 16px; }
+  .sofar b { color: var(--text-primary); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; margin-top: 18px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .chart h3 { font-size: 14px; font-weight: 600; margin: 0; }
+  .chart p { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; }
+  figure { margin: 0; position: relative; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
-  svg text { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  svg text { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums;
+             paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   svg .strong { fill: var(--text-primary); font-weight: 600; }
-  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 8px 0 4px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
   .legend i.dash { border-top-style: dashed; }
@@ -78,45 +90,55 @@
   .tip .t { color: var(--text-secondary); margin-bottom: 2px; }
   .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
 
-  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
-  th { text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 13px; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); }
-  td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); }
-  th.n, td.n { text-align: right; }
-  .method { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--text-secondary); }
-  .method h2 { margin-top: 0; font-size: 17px; color: var(--text-primary); }
-  .method p { margin: 0 0 10px; }
-  footer { margin-top: 32px; font-size: 13px; color: var(--text-secondary); }
+  details { border-top: 1px solid var(--rule); padding: 12px 0; }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; font-weight: 500; }
+  summary span { color: var(--text-secondary); font-weight: 400; }
+  details .headline { font-size: 18px; margin: 12px 0 8px; }
+
+  .method { font-size: 14px; color: var(--text-secondary); }
+  .method dt { color: var(--text-primary); font-weight: 600; margin-top: 12px; }
+  .method dd { margin: 2px 0 0; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Building in public</p>
-  <h1>Using all of my Claude Code allowance, week by week</h1>
-  <p class="lede">I build <a href="https://boog.technology">boog</a>, a dance practice app, on my own, mostly by running Claude Code agents. My plan gives me a fixed allowance every week. Whatever I don't use by Monday is gone, so my goal is to use 100% of it every week.</p>
-  <p class="sub">This page shows how close I get. It is rebuilt every Monday. <span id="updated"></span></p>
+  <p class="eyebrow">Building in public · Gang Fang</p>
+  <h1>Building boog alone, with AI agents, week by week</h1>
+  <p class="lede"><a href="https://boog.technology">boog</a> is an iPhone app for dancers: film yourself, loop the hard part, and see your progress. I build and grow it on my own, mostly by running Claude Code agents. Every Monday this page shows what I got done in the past week and the numbers I steer by.</p>
 
-  <div class="tiles" id="tiles"></div>
+  <section id="latest"></section>
 
-  <h2>Share of the allowance used, each week</h2>
-  <p class="sub">A week runs from Monday morning to the next Monday morning, when the allowance resets.</p>
-  <figure id="bars"></figure>
+  <section>
+    <h2>Week by week</h2>
+    <p class="sub">The first number is the result. The other three are what I put in: content, releases and AI capacity.</p>
+    <div class="grid" id="charts"></div>
+  </section>
 
-  <h2>How each week filled up</h2>
-  <p class="sub">The dashed line is an even pace: using the allowance at the same rate every hour of the week. Above it means ahead of pace.</p>
-  <div class="legend" id="legend"></div>
-  <figure id="lines"></figure>
+  <section>
+    <h2>How the AI allowance filled up</h2>
+    <p class="sub">My Claude Code plan comes with a weekly allowance that resets every Monday morning; what I don't use is gone, so I aim for 100%. The dashed line is an even pace.</p>
+    <div class="legend" id="legend"></div>
+    <figure id="lines"></figure>
+  </section>
 
-  <h2>All weeks</h2>
-  <table id="table">
-    <thead><tr><th>Week</th><th class="n">Allowance used</th><th>Reached 100%</th><th class="n">Commits to the app</th></tr></thead>
-    <tbody></tbody>
-  </table>
+  <section id="earlier" hidden>
+    <h2>Earlier weeks</h2>
+    <div id="earlier-list" style="margin-top:14px"></div>
+  </section>
 
   <section class="method">
-    <h2>How this is measured</h2>
-    <p>Every 15 minutes a script on my Mac sends Claude Code a one-word prompt and reads the weekly usage figure that comes back with the reply: the share of this week's allowance used so far. Each reading goes to my analytics (PostHog), and this page is built from the same readings.</p>
-    <p>The usage figure is a whole percentage. A week's line only goes up: if a reading comes back lower than an earlier one, the chart keeps the higher one. Before December 3, 2026 readings were taken only while a Claude Code window was open, so the first days of the first week have fewer points.</p>
-    <p>"Commits to the app" counts the commits merged into the app's main branch that week. It is a rough measure of what the usage produced.</p>
+    <h2 style="color:var(--text-primary)">How these are measured</h2>
+    <dl>
+      <dt>Weeks</dt><dd>Monday morning to Monday morning, when the AI allowance resets.</dd>
+      <dt>Weekly active users</dt><dd>People who used the app that week. My own test accounts are left out.</dd>
+      <dt>Instagram posts</dt><dd>Posts and reels published on the app's Instagram account. Target: 10 a day.</dd>
+      <dt>App releases</dt><dd>Versions that went live on the App Store, and how many hours later the next version went to Apple for review. Target: 0 hours.</dd>
+      <dt>AI allowance used</dt><dd>A script on my Mac reads the share of the weekly Claude Code allowance used every 15 minutes. A week's line only goes up: a lower reading never replaces a higher one.</dd>
+      <dt>Work summary</dt><dd>Drafted by Claude from that week's commit messages and project notes, then published as written.</dd>
+    </dl>
+    <p>All numbers come from the same analytics events as my own dashboard. <span id="updated"></span></p>
   </section>
   <footer>Made with Claude Code. Data: <a href="data.json">data.json</a>.</footer>
 </main>
@@ -124,15 +146,16 @@
 <script>
 (() => {
   const TZ = "America/New_York";
-  const H = 168; // hours in a week
+  const H = 168;
   const svgNS = "http://www.w3.org/2000/svg";
   const fmt = (opts) => new Intl.DateTimeFormat("en-US", { timeZone: TZ, ...opts });
   const dayFmt = fmt({ month: "short", day: "numeric" });
-  const whenFmt = fmt({ weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   const hourFmt = fmt({ weekday: "short", hour: "numeric" });
   const pct = (v) => `${Math.round(v)}%`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const weekName = (w) => `${dayFmt.format(new Date(w.start))} – ${dayFmt.format(new Date(w.end))}`;
   const at = (w, h) => new Date(new Date(w.start).getTime() + h * 3600e3);
+  const hours = (h) => (h < 10 ? `${h.toFixed(1)} h` : `${Math.round(h)} h`);
 
   function el(tag, attrs = {}, parent) {
     const n = document.createElementNS(svgNS, tag);
@@ -145,82 +168,6 @@
     t.textContent = s;
     return t;
   }
-  // First hour the week's line reached 100%, or null.
-  const fullAt = (w) => { const p = w.points.find(([, v]) => v >= 100); return p ? p[0] : null; };
-  // The week's value at hour h (last reading at or before h), or null past its last reading.
-  function valueAt(w, h) {
-    const last = w.points[w.points.length - 1];
-    if (h > last[0] + 0.5) return null;
-    let v = 0;
-    for (const [x, y] of w.points) { if (x <= h + 0.5) v = y; else break; }
-    return v;
-  }
-
-  function tiles(data) {
-    const box = document.getElementById("tiles");
-    const weeks = data.weeks;
-    const current = weeks.find((w) => w.in_progress);
-    const done = weeks.filter((w) => !w.in_progress);
-    const last = done[done.length - 1];
-    const parts = [];
-    if (current) {
-      const diff = Math.round(current.used_pct - current.elapsed_pct);
-      const pace = diff === 0 ? "exactly on pace" : `<b>${Math.abs(diff)} points ${diff > 0 ? "ahead of" : "behind"}</b> an even pace`;
-      parts.push(`<div class="tile"><div class="label"><i style="background:var(--series-1)"></i>This week so far</div>
-        <div class="value">${pct(current.used_pct)}<small>used</small></div>
-        <div class="note">${pct(current.elapsed_pct)} of the week has gone by: ${pace}.</div></div>`);
-    }
-    if (last) {
-      const h = fullAt(last);
-      const note = h === null
-        ? `${pct(100 - last.used_pct)} of the allowance went unused.`
-        : `Reached 100% on <b>${whenFmt.format(at(last, h))}</b>, with ${Math.round(H - h)} hours of the week left.`;
-      parts.push(`<div class="tile"><div class="label"><i style="background:${current ? "var(--series-2)" : "var(--series-1)"}"></i>Last week</div>
-        <div class="value">${pct(last.used_pct)}<small>used</small></div><div class="note">${note}</div></div>`);
-    }
-    box.innerHTML = parts.join("");
-  }
-
-  function bars(data) {
-    const fig = document.getElementById("bars");
-    const W = 720, Hh = 260, m = { t: 26, r: 8, b: 34, l: 40 };
-    const svg = el("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Share of the weekly allowance used, one bar per week" }, fig);
-    const defs = el("defs", {}, svg);
-    const pat = el("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-    el("rect", { width: 6, height: 6, fill: "var(--series-1)", opacity: 0.35 }, pat);
-    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "var(--series-1)", "stroke-width": 3 }, pat);
-    const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
-    const y = (v) => m.t + ih - (Math.min(v, 100) / 100) * ih;
-    for (const g of [0, 25, 50, 75]) {
-      el("line", { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: "var(--grid)" }, svg);
-      text(svg, m.l - 8, y(g) + 4, `${g}%`, { "text-anchor": "end" });
-    }
-    el("line", { x1: m.l, x2: W - m.r, y1: y(100), y2: y(100), stroke: "var(--text-secondary)", "stroke-dasharray": "4 4" }, svg);
-    text(svg, m.l - 8, y(100) + 4, "100%", { "text-anchor": "end" });
-    const n = data.weeks.length;
-    const slot = iw / Math.max(n, 4);
-    const bw = Math.min(72, slot * 0.6);
-    const tip = tooltip(fig);
-    data.weeks.forEach((w, i) => {
-      const cx = m.l + slot * i + slot / 2;
-      const top = y(w.used_pct), base = y(0);
-      const r = Math.min(4, (base - top) / 2);
-      const path = `M${cx - bw / 2},${base} V${top + r} Q${cx - bw / 2},${top} ${cx - bw / 2 + r},${top} H${cx + bw / 2 - r} Q${cx + bw / 2},${top} ${cx + bw / 2},${top + r} V${base} Z`;
-      el("path", { d: path, fill: w.in_progress ? "url(#hatch)" : "var(--series-1)" }, svg);
-      text(svg, cx, top - 8, w.in_progress ? `${pct(w.used_pct)} so far` : pct(w.used_pct), { "text-anchor": "middle", class: "strong" });
-      if (w.in_progress) {
-        el("line", { x1: cx - bw / 2 - 6, x2: cx + bw / 2 + 6, y1: y(w.elapsed_pct), y2: y(w.elapsed_pct), stroke: "var(--text-primary)", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, svg);
-        text(svg, cx + bw / 2 + 10, y(w.elapsed_pct) + 4, `even pace now: ${pct(w.elapsed_pct)}`);
-      }
-      text(svg, cx, Hh - m.b + 20, dayFmt.format(new Date(w.start)), { "text-anchor": "middle" });
-      const hit = el("rect", { x: cx - slot / 2, y: m.t, width: slot, height: ih, fill: "transparent" }, svg);
-      hit.addEventListener("pointermove", (e) => tip.show(e, `<div class="t">${weekName(w)}${w.in_progress ? " (so far)" : ""}</div>
-        <div><i style="background:var(--series-1)"></i>${pct(w.used_pct)} of the allowance used</div>
-        ${w.commits == null ? "" : `<div>${w.commits} commits to the app</div>`}`));
-      hit.addEventListener("pointerleave", tip.hide);
-    });
-  }
-
   function tooltip(fig) {
     const t = document.createElement("div");
     t.className = "tip";
@@ -239,10 +186,94 @@
     };
   }
 
+  const releaseList = (w) => w.releases.map((r) => r.version).join(", ");
+  function releaseNote(w) {
+    if (!w.releases.length) return "No new version went live.";
+    const waits = w.releases.filter((r) => r.wait_h != null).map((r) => hours(r.wait_h));
+    return `${releaseList(w)}.` + (waits.length ? ` Next sent to Apple after ${waits.join(", ")}.` : "");
+  }
+
+  // The four metrics, in reading order: the result first, then the inputs.
+  const METRICS = [
+    { kind: "Result", label: "Weekly active users", sub: "People who used the app.", value: (w) => w.active_users, show: (v) => v ?? "–",
+      note: (w, prev) => prev && prev.active_users != null && w.active_users != null
+        ? `${w.active_users >= prev.active_users ? "Up" : "Down"} from ${prev.active_users} the week before.` : "People who used the app." },
+    { kind: "Input", label: "Instagram posts", sub: "Target: 10 a day.", value: (w) => w.posts, show: (v) => v,
+      note: (w) => `About ${Math.round(w.posts / (w.in_progress ? Math.max(1, (w.elapsed_pct / 100) * 7) : 7))} a day.` },
+    { kind: "Input", label: "App releases", sub: "Versions that went live.", value: (w) => w.releases.length, show: (v) => v, note: releaseNote },
+    { kind: "Input", label: "AI allowance used", sub: "Target: 100%.", value: (w) => w.used_pct, show: pct, max: 100,
+      note: (w) => (w.in_progress ? `${pct(w.elapsed_pct)} of the week gone.` : "Of the weekly Claude Code allowance.") },
+  ];
+
+  function latest(data) {
+    const done = data.weeks.filter((w) => !w.in_progress);
+    const box = document.getElementById("latest");
+    const w = done[done.length - 1];
+    if (!w) { box.remove(); return; }
+    const prev = done[done.length - 2];
+    const s = w.summary;
+    let html = `<p class="eyebrow">Last week · ${weekName(w)}</p>`;
+    html += s ? `<p class="headline">${esc(s.headline)}</p><ul class="points">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+              : `<h2>${weekName(w)}</h2>`;
+    html += `<div class="tiles">${METRICS.map((m) => `<div class="tile"><div class="kind">${m.kind}</div>
+      <div class="value">${m.show(m.value(w))}</div><div class="label">${m.label}</div>
+      <div class="note">${m.note(w, prev)}</div></div>`).join("")}</div>`;
+    const cur = data.weeks.find((x) => x.in_progress);
+    if (cur) {
+      html += `<div class="sofar">This week so far (${pct(cur.elapsed_pct)} of it gone): <b>${cur.active_users ?? "–"}</b> active users,
+        <b>${cur.posts}</b> posts, <b>${cur.releases.length}</b> ${cur.releases.length === 1 ? "release" : "releases"}${cur.releases.length ? ` (${releaseList(cur)})` : ""},
+        <b>${pct(cur.used_pct)}</b> of the AI allowance used.</div>`;
+    }
+    box.innerHTML = html;
+  }
+
+  function smallBars(parent, data, m) {
+    const wrap = document.createElement("div");
+    wrap.className = "chart";
+    wrap.innerHTML = `<h3>${m.label}</h3><p>${m.kind}. ${m.sub}</p>`;
+    const fig = document.createElement("figure");
+    wrap.appendChild(fig);
+    parent.appendChild(wrap);
+    const W = 340, Hh = 150, mg = { t: 22, r: 4, b: 24, l: 4 };
+    const svg = el("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": `${m.label}, one bar per week` }, fig);
+    const defs = el("defs", {}, svg);
+    const pat = el("pattern", { id: `hatch-${m.label.replace(/\W/g, "")}`, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 6, height: 6, fill: "var(--series-1)", opacity: 0.35 }, pat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "var(--series-1)", "stroke-width": 3 }, pat);
+    const vals = data.weeks.map((w) => m.value(w) ?? 0);
+    const max = m.max ?? Math.max(1, ...vals);
+    const iw = W - mg.l - mg.r, ih = Hh - mg.t - mg.b;
+    const y = (v) => mg.t + ih - (Math.min(v, max) / max) * ih;
+    el("line", { x1: mg.l, x2: W - mg.r, y1: y(0), y2: y(0), stroke: "var(--rule)" }, svg);
+    if (m.max) el("line", { x1: mg.l, x2: W - mg.r, y1: y(max), y2: y(max), stroke: "var(--text-secondary)", "stroke-dasharray": "4 4" }, svg);
+    const n = data.weeks.length, slot = iw / Math.max(n, 6), bw = Math.min(36, slot * 0.62);
+    data.weeks.forEach((w, i) => {
+      const v = m.value(w);
+      const cx = mg.l + slot * i + slot / 2, top = y(v ?? 0), base = y(0);
+      if (v) {
+        const r = Math.min(4, (base - top) / 2);
+        el("path", { d: `M${cx - bw / 2},${base} V${top + r} Q${cx - bw / 2},${top} ${cx - bw / 2 + r},${top} H${cx + bw / 2 - r} Q${cx + bw / 2},${top} ${cx + bw / 2},${top + r} V${base} Z`,
+                     fill: w.in_progress ? `url(#hatch-${m.label.replace(/\W/g, "")})` : "var(--series-1)" }, svg);
+      }
+      text(svg, cx, top - 6, m.show(v), { "text-anchor": "middle", class: "strong" });
+      text(svg, cx, Hh - 6, w.in_progress ? "so far" : dayFmt.format(new Date(w.start)), { "text-anchor": "middle" });
+      const t = el("title", {}, el("rect", { x: cx - slot / 2, y: mg.t, width: slot, height: ih, fill: "transparent" }, svg));
+      t.textContent = `${weekName(w)}${w.in_progress ? " (so far)" : ""}: ${m.show(v)}`;
+    });
+  }
+
+  function valueAt(w, h) {
+    const last = w.points[w.points.length - 1];
+    if (h > last[0] + 0.5) return null;
+    let v = 0;
+    for (const [x, yv] of w.points) { if (x <= h + 0.5) v = yv; else break; }
+    return v;
+  }
+
   function lines(data) {
     const fig = document.getElementById("lines");
-    const W = 720, Hh = 340, m = { t: 16, r: 96, b: 34, l: 40 };
-    const svg = el("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Share of the allowance used over each week, against an even pace" }, fig);
+    const W = 720, Hh = 320, m = { t: 16, r: 96, b: 34, l: 40 };
+    const svg = el("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": "Share of the AI allowance used over each week, against an even pace" }, fig);
     const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
     const x = (h) => m.l + (h / H) * iw;
     const y = (v) => m.t + ih - (Math.min(v, 100) / 100) * ih;
@@ -250,8 +281,7 @@
       el("line", { x1: m.l, x2: W - m.r, y1: y(g), y2: y(g), stroke: "var(--grid)" }, svg);
       text(svg, m.l - 8, y(g) + 4, `${g}%`, { "text-anchor": "end" });
     }
-    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"];
-    days.forEach((d, i) => {
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"].forEach((d, i) => {
       el("line", { x1: x(i * 24), x2: x(i * 24), y1: y(0), y2: y(0) + 5, stroke: "var(--text-secondary)" }, svg);
       text(svg, x(i * 24), Hh - m.b + 20, d, { "text-anchor": "middle" });
     });
@@ -259,22 +289,20 @@
 
     // The latest week is blue, the one before orange; older weeks are gray context lines.
     const weeks = data.weeks;
+    const lastInProgress = weeks[weeks.length - 1].in_progress;
     const styled = weeks.map((w, i) => {
       const age = weeks.length - 1 - i;
-      return { w, color: age === 0 ? "var(--series-1)" : age === 1 ? "var(--series-2)" : "var(--context)", main: age <= 1,
-               name: w.in_progress ? "This week" : (age === 0 || (age === 1 && weeks[weeks.length - 1].in_progress)) ? "Last week" : weekName(w) };
+      const name = w.in_progress ? "This week" : (age === 0 || (age === 1 && lastInProgress)) ? "Last week" : weekName(w);
+      return { w, name, main: age <= 1, color: age === 0 ? "var(--series-1)" : age === 1 ? "var(--series-2)" : "var(--context)" };
     });
-    const legend = document.getElementById("legend");
-    legend.innerHTML = styled.filter((s) => s.main).reverse()
+    document.getElementById("legend").innerHTML = styled.filter((s) => s.main).reverse()
       .map((s) => `<span><i style="border-color:${s.color}"></i>${s.name} (${weekName(s.w)})</span>`).join("")
       + `<span><i class="dash" style="border-color:var(--text-secondary)"></i>Even pace</span>`
       + (styled.some((s) => !s.main) ? `<span><i style="border-color:var(--context)"></i>Earlier weeks</span>` : "");
-
     for (const s of [...styled.filter((s) => !s.main), ...styled.filter((s) => s.main)]) {
       const d = s.w.points.map(([h, v], i) => `${i ? "L" : "M"}${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
       el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.main ? 2 : 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     }
-    // End labels for the two highlighted weeks, nudged apart when they would overlap.
     const ends = styled.filter((s) => s.main).map((s) => {
       const [h, v] = s.w.points[s.w.points.length - 1];
       return { s, h, v, ly: y(v) };
@@ -282,12 +310,9 @@
     for (let i = 1; i < ends.length; i++) if (ends[i].ly - ends[i - 1].ly < 30) ends[i].ly = ends[i - 1].ly + 30;
     for (const e of ends) {
       el("circle", { cx: x(e.h), cy: y(e.v), r: 4, fill: e.s.color, stroke: "var(--surface)", "stroke-width": 2 }, svg);
-      const lx = x(e.h) + 10;
-      text(svg, lx, e.ly - 2, pct(e.v), { class: "strong" });
-      text(svg, lx, e.ly + 13, e.s.name);
+      text(svg, x(e.h) + 10, e.ly - 2, pct(e.v), { class: "strong" });
+      text(svg, x(e.h) + 10, e.ly + 13, e.s.name);
     }
-
-    // Crosshair and tooltip.
     const tip = tooltip(fig);
     const cross = el("line", { y1: m.t, y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1, opacity: 0 }, svg);
     const dots = styled.filter((s) => s.main).map((s) => ({ s, c: el("circle", { r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }, svg) }));
@@ -304,29 +329,30 @@
         c.setAttribute("cx", x(h)); c.setAttribute("cy", y(v)); c.setAttribute("opacity", 1);
         rows += `<div><i style="background:${s.color}"></i>${s.name}: ${pct(v)}</div>`;
       }
-      const ref = styled[styled.length - 1].w;
-      tip.show(e, `<div class="t">${hourFmt.format(at(ref, h))} · even pace ${pct((h / H) * 100)}</div>${rows}`);
+      tip.show(e, `<div class="t">${hourFmt.format(at(weeks[weeks.length - 1], h))} · even pace ${pct((h / H) * 100)}</div>${rows}`);
     });
     hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("opacity", 0); dots.forEach(({ c }) => c.setAttribute("opacity", 0)); });
   }
 
-  function table(data) {
-    const body = document.querySelector("#table tbody");
-    body.innerHTML = [...data.weeks].reverse().map((w) => {
-      const h = fullAt(w);
-      const reached = h === null ? (w.in_progress ? "not yet" : "no") : whenFmt.format(at(w, h));
-      return `<tr><td>${weekName(w)}${w.in_progress ? ' <span class="muted">(so far)</span>' : ""}</td>
-        <td class="n">${pct(w.used_pct)}</td><td>${reached}</td><td class="n">${w.commits ?? "–"}</td></tr>`;
-    }).join("");
+  function earlier(data) {
+    const done = data.weeks.filter((w) => !w.in_progress && w.summary).slice(0, -1).reverse();
+    if (!done.length) return;
+    document.getElementById("earlier").hidden = false;
+    document.getElementById("earlier-list").innerHTML = done.map((w) => `<details><summary>${weekName(w)} <span>· ${w.active_users ?? "–"} active users, ${w.posts} posts, ${w.releases.length} releases, ${pct(w.used_pct)} AI allowance</span></summary>
+      <p class="headline">${esc(w.summary.headline)}</p><ul class="points">${w.summary.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("");
   }
 
   fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((data) => {
+    if (!data.weeks.length) throw new Error("no weeks");
     document.getElementById("updated").textContent =
       `Last updated ${fmt({ month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(data.updated_at))}.`;
-    if (!data.weeks.length) throw new Error("no weeks");
-    tiles(data); bars(data); lines(data); table(data);
+    latest(data);
+    const charts = document.getElementById("charts");
+    METRICS.forEach((m) => smallBars(charts, data, m));
+    lines(data);
+    earlier(data);
   }).catch(() => {
-    document.getElementById("tiles").innerHTML = '<p class="muted">The usage data could not be loaded. Try again later.</p>';
+    document.getElementById("latest").innerHTML = '<p class="muted">The data could not be loaded. Try again later.</p>';
   });
 })();
 </script>
