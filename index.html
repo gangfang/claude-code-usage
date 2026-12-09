@@ -186,7 +186,7 @@
     };
   }
 
-  const releaseList = (w) => w.releases.map((r) => r.version).join(", ");
+  const releaseList = (w) => w.releases.map((r) => esc(r.version ?? "?")).join(", ");
   function releaseNote(w) {
     if (!w.releases.length) return "No new version went live.";
     const waits = w.releases.filter((r) => r.wait_h != null).map((r) => hours(r.wait_h));

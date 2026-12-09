@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:45:20Z",
+  "updated_at": "2026-12-09T14:47:16Z",
   "target_pct": 100,
   "weeks": [
     {
@@ -686,7 +686,6 @@
         }
       ],
       "active_users": 139,
-      "commits": 143,
       "summary": {
         "headline": "I ran the app's growth and release work through automated jobs and tested a new first-video flow.",
         "points": [
@@ -902,7 +901,6 @@
         }
       ],
       "active_users": 34,
-      "commits": 24,
       "summary": null
     }
   ]
