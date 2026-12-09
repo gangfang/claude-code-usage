@@ -323,7 +323,10 @@
   fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((data) => {
     document.getElementById("updated").textContent =
       `Last updated ${fmt({ month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(data.updated_at))}.`;
+    if (!data.weeks.length) throw new Error("no weeks");
     tiles(data); bars(data); lines(data); table(data);
+  }).catch(() => {
+    document.getElementById("tiles").innerHTML = '<p class="muted">The usage data could not be loaded. Try again later.</p>';
   });
 })();
 </script>
