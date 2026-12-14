@@ -1,0 +1,10 @@
+{
+  "headline": "I shipped film-first onboarding to all new dancers and rebuilt how AI agents plan my Instagram videos.",
+  "points": [
+    "New dancers now film and watch a first video before sign-in. If they tap Later, they can open the app without signing in. This shipped in version 1.7.2.",
+    "I closed my film-first test with no detectable effect at 14 to 16 dancers per side. I kept the new flow anyway and set a rule for judging the Later change after 30 new dancers.",
+    "I started testing an earlier practice reminder. In past data, 8 of 15 new dancers who practiced on 2 or more days in week one came back in week two, versus 0 of 13 who practiced on one day.",
+    "I rebuilt my marketing video pipeline. Agents label dance repetitions in my footage, then a separate Claude session fills each post, with a target of 10 a day. Dry runs exposed bad cuts and timing, which I fixed.",
+    "I built a public build-in-public page that is rebuilt every Monday. It shows a Claude-drafted summary of my week, weekly active users, Instagram posts, App Store releases and how much of my Claude Code allowance I used."
+  ]
+}

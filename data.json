@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:47:16Z",
+  "updated_at": "2026-12-14T15:51:06Z",
   "target_pct": 100,
   "weeks": [
     {
@@ -670,7 +670,7 @@
           100.0
         ]
       ],
-      "posts": 63,
+      "posts": 58,
       "releases": [
         {
           "version": "1.6.0",
@@ -685,7 +685,7 @@
           "wait_h": 148.2
         }
       ],
-      "active_users": 139,
+      "active_users": 141,
       "summary": {
         "headline": "I ran the app's growth and release work through automated jobs and tested a new first-video flow.",
         "points": [
@@ -700,9 +700,9 @@
     {
       "start": "2026-12-07T13:00:00Z",
       "end": "2026-12-14T13:00:00Z",
-      "in_progress": true,
-      "used_pct": 33.0,
-      "elapsed_pct": 29.6,
+      "in_progress": false,
+      "used_pct": 100.0,
+      "elapsed_pct": 100.0,
       "points": [
         [
           0.0,
@@ -889,19 +889,488 @@
           32.0
         ],
         [
-          49.7,
+          49.9,
           33.0
+        ],
+        [
+          50.9,
+          34.0
+        ],
+        [
+          51.9,
+          34.0
+        ],
+        [
+          52.9,
+          34.0
+        ],
+        [
+          54.9,
+          35.0
+        ],
+        [
+          55.9,
+          35.0
+        ],
+        [
+          56.9,
+          36.0
+        ],
+        [
+          57.4,
+          38.0
+        ],
+        [
+          61.8,
+          41.0
+        ],
+        [
+          62.8,
+          43.0
+        ],
+        [
+          63.9,
+          46.0
+        ],
+        [
+          64.9,
+          49.0
+        ],
+        [
+          65.9,
+          49.0
+        ],
+        [
+          66.9,
+          53.0
+        ],
+        [
+          67.9,
+          55.00000000000001
+        ],
+        [
+          68.9,
+          56.00000000000001
+        ],
+        [
+          69.9,
+          56.99999999999999
+        ],
+        [
+          70.9,
+          57.99999999999999
+        ],
+        [
+          71.9,
+          57.99999999999999
+        ],
+        [
+          72.9,
+          60.0
+        ],
+        [
+          73.9,
+          66.0
+        ],
+        [
+          74.9,
+          67.0
+        ],
+        [
+          75.9,
+          67.0
+        ],
+        [
+          77.0,
+          68.0
+        ],
+        [
+          78.0,
+          70.0
+        ],
+        [
+          79.0,
+          71.0
+        ],
+        [
+          80.0,
+          72.0
+        ],
+        [
+          81.0,
+          73.0
+        ],
+        [
+          81.8,
+          74.0
+        ],
+        [
+          82.8,
+          74.0
+        ],
+        [
+          83.8,
+          74.0
+        ],
+        [
+          84.8,
+          76.0
+        ],
+        [
+          85.8,
+          78.0
+        ],
+        [
+          86.8,
+          79.0
+        ],
+        [
+          87.8,
+          79.0
+        ],
+        [
+          88.8,
+          80.0
+        ],
+        [
+          89.8,
+          81.0
+        ],
+        [
+          90.8,
+          81.0
+        ],
+        [
+          91.8,
+          81.0
+        ],
+        [
+          92.8,
+          81.0
+        ],
+        [
+          93.8,
+          83.0
+        ],
+        [
+          94.8,
+          83.0
+        ],
+        [
+          95.8,
+          83.0
+        ],
+        [
+          96.8,
+          84.0
+        ],
+        [
+          97.8,
+          84.0
+        ],
+        [
+          98.8,
+          84.0
+        ],
+        [
+          99.9,
+          85.0
+        ],
+        [
+          100.9,
+          86.0
+        ],
+        [
+          101.9,
+          86.0
+        ],
+        [
+          102.9,
+          87.0
+        ],
+        [
+          103.9,
+          87.0
+        ],
+        [
+          104.9,
+          88.0
+        ],
+        [
+          105.9,
+          88.0
+        ],
+        [
+          106.9,
+          88.0
+        ],
+        [
+          107.9,
+          89.0
+        ],
+        [
+          108.9,
+          89.0
+        ],
+        [
+          109.9,
+          89.0
+        ],
+        [
+          110.9,
+          89.0
+        ],
+        [
+          111.9,
+          89.0
+        ],
+        [
+          112.9,
+          90.0
+        ],
+        [
+          114.0,
+          91.0
+        ],
+        [
+          115.0,
+          92.0
+        ],
+        [
+          116.0,
+          92.0
+        ],
+        [
+          117.0,
+          92.0
+        ],
+        [
+          118.0,
+          92.0
+        ],
+        [
+          119.0,
+          93.0
+        ],
+        [
+          120.0,
+          93.0
+        ],
+        [
+          121.0,
+          93.0
+        ],
+        [
+          122.0,
+          93.0
+        ],
+        [
+          123.0,
+          93.0
+        ],
+        [
+          124.0,
+          93.0
+        ],
+        [
+          124.8,
+          93.0
+        ],
+        [
+          125.8,
+          94.0
+        ],
+        [
+          126.8,
+          94.0
+        ],
+        [
+          127.8,
+          94.0
+        ],
+        [
+          128.8,
+          94.0
+        ],
+        [
+          129.8,
+          94.0
+        ],
+        [
+          130.8,
+          94.0
+        ],
+        [
+          131.8,
+          94.0
+        ],
+        [
+          132.8,
+          94.0
+        ],
+        [
+          133.8,
+          94.0
+        ],
+        [
+          134.8,
+          94.0
+        ],
+        [
+          135.8,
+          95.0
+        ],
+        [
+          136.8,
+          95.0
+        ],
+        [
+          137.8,
+          95.0
+        ],
+        [
+          138.8,
+          95.0
+        ],
+        [
+          139.8,
+          95.0
+        ],
+        [
+          140.8,
+          95.0
+        ],
+        [
+          141.8,
+          96.0
+        ],
+        [
+          142.8,
+          97.0
+        ],
+        [
+          143.8,
+          97.0
+        ],
+        [
+          144.8,
+          97.0
+        ],
+        [
+          145.8,
+          97.0
+        ],
+        [
+          146.9,
+          97.0
+        ],
+        [
+          147.9,
+          98.0
+        ],
+        [
+          148.9,
+          98.0
+        ],
+        [
+          150.0,
+          98.0
+        ],
+        [
+          151.0,
+          98.0
+        ],
+        [
+          152.0,
+          99.0
+        ],
+        [
+          152.8,
+          99.0
+        ],
+        [
+          153.8,
+          99.0
+        ],
+        [
+          154.8,
+          99.0
+        ],
+        [
+          155.9,
+          99.0
+        ],
+        [
+          156.9,
+          99.0
+        ],
+        [
+          157.9,
+          99.0
+        ],
+        [
+          158.9,
+          99.0
+        ],
+        [
+          159.9,
+          99.0
+        ],
+        [
+          160.9,
+          100.0
+        ],
+        [
+          161.9,
+          100.0
+        ],
+        [
+          162.9,
+          100.0
+        ],
+        [
+          163.9,
+          100.0
+        ],
+        [
+          164.9,
+          100.0
+        ],
+        [
+          165.9,
+          100.0
+        ],
+        [
+          166.4,
+          100.0
         ]
       ],
-      "posts": 0,
+      "posts": 41,
       "releases": [
         {
           "version": "1.7.2",
-          "wait_h": null
+          "wait_h": 54.7
+        },
+        {
+          "version": "1.8.0",
+          "wait_h": 11.6
+        },
+        {
+          "version": "1.8.1",
+          "wait_h": 21.6
         }
       ],
-      "active_users": 34,
-      "summary": null
+      "active_users": 86,
+      "summary": {
+        "headline": "I shipped film-first onboarding to all new dancers and rebuilt how AI agents plan my Instagram videos.",
+        "points": [
+          "New dancers now film and watch a first video before sign-in. If they tap Later, they can open the app without signing in. This shipped in version 1.7.2.",
+          "I closed my film-first test with no detectable effect at 14 to 16 dancers per side. I kept the new flow anyway and set a rule for judging the Later change after 30 new dancers.",
+          "I started testing an earlier practice reminder. In past data, 8 of 15 new dancers who practiced on 2 or more days in week one came back in week two, versus 0 of 13 who practiced on one day.",
+          "I rebuilt my marketing video pipeline. Agents label dance repetitions in my footage, then a separate Claude session fills each post, with a target of 10 a day. Dry runs exposed bad cuts and timing, which I fixed.",
+          "I built a public build-in-public page that is rebuilt every Monday. It shows a Claude-drafted summary of my week, weekly active users, Instagram posts, App Store releases and how much of my Claude Code allowance I used."
+        ]
+      }
     }
   ]
 }
